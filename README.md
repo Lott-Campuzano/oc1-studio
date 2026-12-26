@@ -1,85 +1,79 @@
+<div align="center">
+
 # OC-1 STUDIO
 
-**¿Nuevo con la terminal y vienes de Ableton/FL/GarageBand?**
-Empieza por 👉 **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** —
-instalación y uso paso a paso, sin jerga, con equivalencias DAW ↔ OC-1 STUDIO.
+**A terminal music studio inspired by Teenage Engineering: 16-step sequencer, ASCII rotary encoders, 8-bit chiptune & Strudel export, Ableton Max for Live bridge, and Git-versioned `.py` songs.**
 
-Estudio de música **en la terminal** con estética inspirada en **Teenage
-Engineering**: secuenciador de 16 pasos, encoders ASCII, **temas dinámicos**
-que siguen la apariencia de tu sistema (claro/oscuro), demos guardados como
-**archivos `.py` editables**, **puente a Ableton Live vía Max for Live** y
-**integración git** para clonar, guardar cambios y subirlos a GitHub.
+[![Landing Page](https://img.shields.io/badge/Website-oc1--studio.vercel.app-ff5300?style=flat-square&logo=vercel&logoColor=white)](https://oc1-studio.vercel.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Textual TUI](https://img.shields.io/badge/TUI-Textual-18181B?style=flat-square)](https://textual.textualize.io/)
+[![Ableton M4L](https://img.shields.io/badge/Ableton-Max%20for%20Live-00A8FF?style=flat-square)](#ableton-live-bridge-max-for-live)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-**¿Por qué OC-1?** *OC* por **OpenCode**, la herramienta con la que fue
-creado (código, docs y publicación, hechos por IA); la silueta y los colores
-son un homenaje a la estética de TE.
+**English** · [Español](docs/README.es.md) · [Beginner's Guide (ES)](docs/GUIA-PRINCIPIANTES.md)
 
-![OC-1 STUDIO](docs/captura-tui.svg)
+</div>
 
-```
+---
+
+![OC-1 STUDIO TUI](docs/captura-tui.svg)
+
+```text
 ● OC-1 STUDIO   demo: chip_boy   ·   140 BPM   ·   e minor   ·   ■   ·   white   ·   LIVE 07/16
- ┌ TRACKS ───────┐ ┌ SECUENCIADOR ─────────────────────────┐ ┌ ENCODERS ─┐
- │ ● kick · kick │ │ PISTA │ 1  2  3  4  5  6 …            │ │ REVERB    │
+ ┌ TRACKS ───────┐ ┌ SEQUENCER ────────────────────────────┐ ┌ ENCODERS ─┐
+ │ ● kick · kick │ │ TRACK │ 1  2  3  4  5  6 …            │ │ REVERB    │
  │ ● pulse · sq  │ │ ● kick│ kick ~ ~ ~ kick ~ kick …      │ │ ╭───╮ 18% │
  │ ● arp · pluck │ │ ● arp │ e4 b4 e5 ~ d5 b4 g4 …         │ │ DELAY     │
  └───────────────┘ └───────────────────────────────────────┘ └───────────┘
 ```
 
-## Instalación
+> **Why OC-1?** *OC* stands for **OpenCode**, the AI-assisted coding workflow used to build it; its silhouette and color palette pay tribute to Teenage Engineering's iconic hardware.
+
+## Installation
 
 ```bash
+git clone https://github.com/Lott-Campuzano/oc1-studio.git
 cd oc1-studio
 python3 -m venv .venv
-.venv/bin/pip install -e .          # única dependencia: textual
+.venv/bin/pip install -e .          # single dependency: textual
 ```
 
-Requisitos: Python ≥ 3.10, git (opcional), reproductor del sistema
-(`afplay` en macOS, `aplay/paplay` en Linux, PowerShell en Windows) y,
-para el modo LIVE, Ableton Live con Max for Live.
+**Requirements:** Python ≥ 3.10, `git` (optional), a system audio player (`afplay` on macOS, `aplay`/`paplay` on Linux, PowerShell on Windows), and Ableton Live with Max for Live for `LIVE` bridge mode.
 
-## Uso
+## CLI Usage
 
 ```bash
-oc1studio                       # interfaz TUI (o: python -m oc1studio)
-oc1studio play demos/demo_chip_boy.py      # renderiza y suena (sintetizador local)
-oc1studio code demos/demo_acid_808.py      # imprime el código Strudel
-oc1studio strudel demos/demo_acid_808.py   # abre strudel.cc con el demo cargado
-oc1studio strudel --page demo.py           # player local con REPL Strudel embebido
-oc1studio new "mi-beat" [--chip]           # crea demos/mi-beat.py
-oc1studio live demos/demo_acid_808.py      # puente LIVE headless (Ableton)
-oc1studio list                             # lista los demos
+oc1studio                                  # launch TUI (or: python -m oc1studio)
+oc1studio play demos/demo_chip_boy.py      # render & play via built-in synth
+oc1studio code demos/demo_acid_808.py      # print generated Strudel code
+oc1studio strudel demos/demo_acid_808.py   # open demo directly in strudel.cc
+oc1studio strudel --page demo.py           # local web player with embedded Strudel REPL
+oc1studio new "my-beat" [--chip]           # scaffold demos/my-beat.py
+oc1studio live demos/demo_acid_808.py      # headless LIVE bridge to Ableton
+oc1studio list                             # list available demos
 ```
 
-### Teclas de la TUI
+### TUI Keybindings
 
-| Tecla      | Acción                          |
-|------------|---------------------------------|
-| `espacio`  | ▶/■ render + play (local)       |
-| `v`        | LIVE on/off (Ableton vía Max)   |
-| `s`        | guardar demo como `.py`         |
-| `l`        | abrir demo                      |
-| `e`        | abrir en **strudel.cc** (share) |
-| `w`        | player local con Strudel (web)  |
-| `g`        | panel **git**                   |
-| `o`        | ajustes (apariencia, color, puertos…) |
-| `a` / `d`  | añadir / borrar pista           |
-| `t`        | aplicar preset a la pista       |
-| `c`        | cambiar acento de color (TE)    |
-| `↑/↓` en encoder | girar el encoder          |
-| `⏎` en la pista o celda | editar patrón      |
-| `q`        | salir                           |
+| Key | Action |
+| --- | --- |
+| `Space` | ▶/■ render + play locally |
+| `v` | Toggle LIVE mode (Ableton via Max for Live) |
+| `s` / `l` | Save demo as `.py` / load demo |
+| `e` / `w` | Open in **strudel.cc** / local Strudel web player |
+| `g` | Open **Git** panel (`STATUS / COMMIT / PUSH / PULL / CLONE / LOG`) |
+| `o` | Settings (appearance, color accent, UDP ports, auto-commit) |
+| `a` / `d` | Add / delete track |
+| `t` / `c` | Apply track preset / cycle TE color accent |
+| `↑` / `↓` on encoder | Turn rotary encoder |
+| `Enter` on track/cell | Edit step pattern |
+| `q` | Quit (`Ctrl+P` opens Textual's command palette) |
 
-Ctrl+P abre la paleta de comandos de Textual.
+## Dynamic System Themes
 
-## Temas dinámicos
+In Settings (`o`) → **APPEARANCE**: `auto (system)` · `dark` · `light`. In `auto` mode, OC-1 STUDIO polls your OS theme every 5 seconds (macOS `AppleInterfaceStyle` & GNOME `gsettings`). Every color accent (orange, blue, green, white) includes an **"OC-1 field"** light variant on bone white and graphite ink.
 
-En Ajustes (`o`) → **APARIENCIA**: `auto (sistema)` · `oscuro` · `claro`.
-En `auto`, la interfaz detecta el modo claro/oscuro de tu sistema
-(macOS `AppleInterfaceStyle`; GNOME via `gsettings`) y cambia solo,
-sondeando cada 5 s. Cada acento (naranja, azul, verde, blanco) tiene su
-variante clara estilo "OC-1 field": fondo blanco hueso y tinta grafito.
-
-## Los demos son archivos `.py` editables
+## Songs Are Editable `.py` Files
 
 ```python
 from oc1studio.demo import Demo, Track
@@ -88,7 +82,7 @@ demo = Demo(
     title="chip_boy",
     bpm=140,
     key="e", scale="minor",
-    style="chip",                      # 'clean' | 'chip' (computadora vieja)
+    style="chip",                      # 'clean' | 'chip' (retro 8-bit computer)
     tracks=[
         Track(name="pulse", sound="square",
               pattern="e2 ~ e2 e3 ~ e2 ~ d2 ~ e2 ~ g2 ~ e2 ~ b2 ~", gain=0.6),
@@ -97,87 +91,49 @@ demo = Demo(
 )
 ```
 
-* `pattern`: **un token por semicorchea**; `~` o `.` = silencio.
-* Notas: `c3`, `c#3` (sostenido), `bb3` (bemol). Percusión: `kick snare hat clap`.
-* Sonidos: `sine square saw tri pluck bell fm noise kick snare hat clap`.
+- **Two Sound Engines:** `style="clean"` (classic oscillators, analog kick, comb reverb) and `style="chip"` (25% duty pulse, 1-bit noise, ~7 kHz clock decimation, 24-level quantization, Game Boy echo — translated to `.coarse(8).crush(4)` in Strudel).
+- **Sounds:** `sine`, `square`, `saw`, `tri`, `pluck`, `bell`, `fm`, `noise`, `kick`, `snare`, `hat`, `clap`.
 
-## Dos estilos de sonido
+## Ableton Live Bridge (Max for Live)
 
-* `style="clean"`: osciladores clásicos, kick analógico, reverb de comb.
-* `style="chip"` (**computadora vieja / 8-bit**): pulsos con duty del 25 %,
-  ruido de 1 bit, kick de onda cuadrada, decimación del reloj a ~7 kHz,
-  cuantización a 24 niveles y eco tipo Game Boy. En Strudel se traduce a
-  ondas cuadradas con `.coarse(8).crush(4)` (verificado en el REPL).
+OC-1 STUDIO acts as a hardware-style sequencer while Ableton plays any instrument or drum rack on the track over localhost UDP:
 
-## Puente a Ableton Live (Max for Live)
-
-OC-1 STUDIO actúa como **secuenciador + interfaz**, y Ableton suena los
-instrumentos que pongas en la pista. Comunicación por UDP (localhost):
-
-```
-OC-1 → Max : "oc1 note <midi> <vel>"   (percusión mapeada a GM: kick 36, snare 38, hat 42, clap 39)
-Max → OC-1 : "oc1 clock <0-15>"        (reloj de 16avos sincronizado con el transporte de Live)
+```text
+OC-1 → Max : "oc1 note <midi> <vel>"   (GM drum map: kick 36, snare 38, hat 42, clap 39)
+Max → OC-1 : "oc1 clock <0-15>"        (16th-note clock synced to Live's transport)
 ```
 
-### Montaje (una vez, ~2 min)
+1. Create a MIDI track in Ableton and drop an empty **Max MIDI Effect** onto it.
+2. Open `max/oc1-studio-bridge.maxpat` in Max, copy/paste it into the device patcher, and save.
+3. Press `v` in OC-1 STUDIO (or run `oc1studio live <demo.py>`) and hit **Play** in Ableton.
 
-1. En Ableton: pista MIDI → añade un **Max MIDI Effect** vacío.
-2. Abre su patcher; en Max: File → Open → `max/oc1-studio-bridge.maxpat`;
-   selecciona todo (⌘A), copia (⌘C), pégalo en el patcher del dispositivo y
-   guarda el dispositivo (⌘S). (También puedes cargar el `.maxpat` como
-   patcher del dispositivo directamente.)
-3. En OC-1 STUDIO pulsa `v` (LIVE) — o ejecuta `oc1studio live <demo.py>`
-   para usarlo sin interfaz.
-4. Dale **play** en Ableton: el reloj de 16avos llega por UDP y OC-1 envía
-   las notas de cada paso → suenan por el `midiout` del dispositivo, con
-   el instrumento que tengas cargado en esa pista (sintetizador, drum rack…).
-
-Qué hace el dispositivo Max: `udpreceive 7647 → route oc1 → route note →
-makenote 150 → pack → midiformat → midiout`, y el reloj:
-`transport → round 120 → change → expr (int($f1/120.) % 16) → prepend
-oc1 clock → udpsend 127.0.0.1 7648`. Los puertos se cambian en Ajustes (`o`).
-
-## Git / GitHub
+## Git / GitHub Workflow
 
 ```bash
-oc1studio git init                                   # convierte la carpeta en repo
-oc1studio git add-remote origin https://github.com/tu-usuario/oc1-demos.git
-oc1studio git commit -m "demo: chip_boy"             # add -A + commit
-oc1studio git push                                   # almacena en GitHub
-oc1studio git pull                                   # baja cambios
-oc1studio git clone https://github.com/alguien/demos.git
+oc1studio git init
+oc1studio git add-remote origin https://github.com/your-user/oc1-demos.git
+oc1studio git commit -m "demo: chip_boy"
+oc1studio git push
 ```
 
-En la TUI (tecla `g`): **STATUS / COMMIT / PUSH / PULL / REMOTE / CLONE /
-INIT / LOG**, y en Ajustes el **auto-commit al guardar** versiona cada
-cambio de tus demos. Autenticación GitHub: HTTPS + token o SSH.
+## Project Structure
 
-## ¿OpenTUI?
-
-[OpenTUI](https://opentui.com) es TypeScript/Zig y no corre dentro de un
-programa Python, así que la interfaz usa **Textual** recreando la estética:
-encoders ASCII giratorios, botones de tecla estilo TE, temas claro/oscuro por
-acento y sondeo del tema del sistema.
-
-## Créditos
-
-Hecho con **GLM-5.3-Flash-Free** y **[OpenCode](https://opencode.ai)**:
-codificado, diseñado, documentado y publicado por IA — la música la pones tú. 🎛️
-
-## Estructura
-
-```
+```text
 oc1studio/
-├── app.py           interfaz TUI (Textual, estética TE, temas dinámicos)
-├── cli.py           línea de comandos (play/code/strudel/new/live/git)
-├── demo.py          modelo Demo/Track (style clean|chip) + .py save/load
-├── synth.py         motor local: osciladores + chip 8-bit → WAV → player
-├── strudel.py       codegen Strudel (con coarse/crush) + share + player local
-├── live_bridge.py   puente UDP ↔ Max for Live (notas + reloj)
-├── system_theme.py  detección claro/oscuro del sistema
-├── gitops.py        git: init/clone/commit/push/pull/remotes
-├── settings.py      ~/.oc1studio/config.json
-└── theme.py         paleta Teenage Engineering (temas oscuros y claros)
-max/oc1-studio-bridge.maxpat   dispositivo Max for Live listo para pegar
-demos/                         tus demos (.py)
+├── app.py           # Textual TUI (TE aesthetic & dynamic themes)
+├── cli.py           # CLI entrypoints (play/code/strudel/new/live/git)
+├── demo.py          # Demo/Track model (clean|chip) + .py loader/saver
+├── synth.py         # Local synth engine (oscillators + 8-bit chip → WAV)
+├── strudel.py       # Strudel codegen, share links & local REPL player
+├── live_bridge.py   # UDP ↔ Max for Live bridge (notes + clock)
+├── system_theme.py  # OS light/dark mode detection
+├── gitops.py        # Built-in Git operations
+├── settings.py      # ~/.oc1studio/config.json
+└── theme.py         # Teenage Engineering light & dark palettes
+max/oc1-studio-bridge.maxpat
+demos/
 ```
+
+## License
+
+MIT © 2026 [Lott Campuzano](https://github.com/Lott-Campuzano) — Built with **GLM-5.3-Flash-Free** and **[OpenCode](https://opencode.ai)**.
