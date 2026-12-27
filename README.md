@@ -151,6 +151,14 @@ The static landing page and browser WebAudio sequencer demo live in [`docs/`](do
 
 Built with **GLM-5.3-Flash-Free** and **[OpenCode](https://opencode.ai)**: coded, designed, documented, and published with AI — you bring the music. 🎛️
 
+### Documentation & Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Interactive Help page:** <https://lott-campuzano.github.io/oc1-studio/ayuda.html>
+- **Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/oc1-studio/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ### Project Structure
 
 ```text
@@ -303,6 +311,14 @@ La landing estática con el secuenciador WebAudio interactivo vive ahora en [`do
 ### Créditos
 
 Hecho con **GLM-5.3-Flash-Free** y **[OpenCode](https://opencode.ai)**: codificado, diseñado, documentado y publicado por IA — la música la pones tú. 🎛️
+
+### Documentación y Ayuda
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda interactiva:** <https://lott-campuzano.github.io/oc1-studio/ayuda.html>
+- **Contacto (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/oc1-studio/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
 
 ### Estructura
 
