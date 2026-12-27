@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" role="img" aria-label="OC-1 ASCII Cassette">
+  <style>
+    .bg { fill: #111214; stroke: #2D3036; stroke-width: 1.5; }
+    .ascii { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 600; fill: #ECEBE6; white-space: pre; }
+    .accent { fill: #DC143C; font-weight: 700; }
+    .dim { fill: #8D929C; }
+  </style>
+  <rect class="bg" x="4" y="4" width="352" height="204" rx="10"/>
+  <text class="ascii" x="180" y="34" text-anchor="middle" xml:space="preserve">+----------------------------------+</text>
+  <text class="ascii" x="180" y="52" text-anchor="middle" xml:space="preserve">| <tspan class="accent">OC-1</tspan>          <tspan class="dim">[A] 60m :: CHIPTUNE</tspan> |</text>
+  <text class="ascii" x="180" y="70" text-anchor="middle" xml:space="preserve">| +------------------------------+ |</text>
+  <text class="ascii" x="180" y="88" text-anchor="middle" xml:space="preserve">| |   <tspan class="accent">.---.</tspan>              <tspan class="accent">.---.</tspan>   | |</text>
+  <text class="ascii" x="180" y="106" text-anchor="middle" xml:space="preserve">| |  <tspan class="accent">/ (o) \</tspan>===<tspan class="dim">::::::</tspan>===<tspan class="accent">/ (o) \</tspan>  | |</text>
+  <text class="ascii" x="180" y="124" text-anchor="middle" xml:space="preserve">| |   <tspan class="accent">'---'</tspan>              <tspan class="accent">'---'</tspan>   | |</text>
+  <text class="ascii" x="180" y="142" text-anchor="middle" xml:space="preserve">| +------------------------------+ |</text>
+  <text class="ascii" x="180" y="160" text-anchor="middle" xml:space="preserve">|       <tspan class="dim">/  (o)   ====   (o)  \</tspan>      |</text>
+  <text class="ascii" x="180" y="178" text-anchor="middle" xml:space="preserve">|      <tspan class="dim">/______________________\</tspan>     |</text>
+  <text class="ascii" x="180" y="196" text-anchor="middle" xml:space="preserve">+----------------------------------+</text>
+</svg>
