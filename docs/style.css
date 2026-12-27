@@ -157,8 +157,7 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 400; }
   font-family: var(--font); font-size: 12px; letter-spacing: .5px;
   color: var(--muted); text-transform: lowercase;
 }
-.kicker .dot { background: var(--accent); animation: dotpulse 1.6s ease-in-out infinite; }   /* LED respirando */
-@keyframes dotpulse { 50% { opacity: .35; } }
+.kicker .dot { background: var(--accent); }   /* LED fijo estilo hardware */
 .hero h1 {   /* titular: peso 400 + tracking -.03em, como opencode.ai;
                 clamp escala de móvil a escritorio sin media queries */
   margin: 14px 0 0;
@@ -401,7 +400,7 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 400; }
 .bridge-steps b { color: var(--accent); font-family: var(--font); }   /* numeración 1. 2. 3. 4. en carmesí */
 
 /* ---------- footer · cierre centrado con regla ---------- */
-.footer { border-top: 1px solid var(--border); padding: 52px 24px 64px; text-align: center; }
+.footer { border-top: 1px solid var(--border); padding: 52px 24px 36px; text-align: center; }
 .foot-main { margin: 0; font-size: 15px; }
 .foot-main .heart { color: var(--accent); }
 .foot-links { margin: 14px 0 0; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
@@ -412,6 +411,18 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 400; }
   transition: color .2s ease, border-color .2s ease;
 }
 .foot-links a:hover { color: var(--accent); border-color: var(--accent); }
+.foot-signature {
+  margin: 28px 0 0; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font); font-size: 0.75rem;
+  letter-spacing: 0.08em; line-height: 1.5;
+  color: var(--muted);
+}
+.foot-signature a {
+  color: inherit; text-decoration: none;
+  transition: color .2s ease;
+}
+.foot-signature a:hover, .foot-signature a:focus-visible { color: var(--text); }
 
 /* ---------- toast · aviso efímero centrado abajo ----------
    El JS añade .show un frame después de insertarlo para que
