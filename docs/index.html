@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  OC-1 STUDIO · landing
+  OC-1 · landing
   HTML estático: sin build, sin frameworks. Todo el contenido
   visible vive aquí; el JS solo añade tarjetas, la demo del
   secuenciador y los encoders. El tema lo decide el sistema.
@@ -10,20 +10,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- título + descripción: lo que muestran buscadores y redes -->
-  <title>OC-1 STUDIO · la terminal es tu nuevo instrumento</title>
+  <title>OC-1 · la terminal es tu nuevo instrumento</title>
   <meta name="description" content="Estudio de música minimalista industrial en la terminal: secuenciador de 16 pasos, encoders, chiptune 8-bit, Ableton vía Max for Live y demos .py versionados con git. Solo Python, solo HTML/CSS/JS aquí.">
   <!-- tema claro/oscuro lo decide el SO: no hay selector -->
   <meta name="color-scheme" content="light dark">
   <!-- color de la barra del navegador según el esquema activo -->
   <meta name="theme-color" content="#f2f2ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="OC-1 STUDIO">
+  <meta property="og:title" content="OC-1">
   <meta property="og:description" content="Estudio musical minimalista en la terminal: secuenciador, chiptune 8-bit y puente con Ableton Live.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lott-campuzano.github.io/oc1-studio/">
   <link rel="canonical" href="https://lott-campuzano.github.io/oc1-studio/">
-  <!-- favicon inline (data URI): el cursor >_ en carmesí, sin archivo extra -->
-  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="4" y="74" font-size="56" font-family="monospace" font-weight="bold" fill="%23dc143c">&gt;_</text></svg>'>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <!-- tipografía: UNA sola fuente (JetBrains Mono) para toda la
        página; preconnect acelera la descarga de los .woff2 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +39,7 @@
      navegación por anclas y enlace al repo ══════════ -->
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="#top">OC-1&nbsp;STUDIO<span aria-hidden="true">_</span></a>
+    <a class="brand" href="#top" style="display:inline-flex;align-items:center;gap:10px"><img src="icon.svg" alt="" width="44" height="26" style="display:block;border-radius:3px;flex-shrink:0">OC-1<span aria-hidden="true">_</span></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#caracteristicas" data-section="caracteristicas">Características</a>
       <a href="#demo" data-section="demo">Demo</a>
@@ -60,7 +59,7 @@
     <p class="kicker"><span class="dot"></span>secuenciador · strudel · ableton · chiptune</p>
     <h1>La terminal es tu <em>nuevo instrumento</em></h1>
     <p class="lead">
-      OC-1 STUDIO es un estudio de música con estética Teenage Engineering y
+      OC-1 es un estudio de música con estética Teenage Engineering y
       Arturia que vive en tu terminal: secuenciador de 16 pasos, encoders que
       se giran, sonido de computadora vieja y tus demos como archivos
       <b>.py</b> versionados con git. Todo desde la consola; la música la pones tú.
@@ -125,7 +124,7 @@
           <a class="icon-btn" href="https://github.com/Lott-Campuzano/oc1-studio" target="_blank" rel="noopener" title="Ver el proyecto">↗</a>
         </div>
         <div class="screen-stage">
-          <img src="assets/captura-tui.svg" alt="Captura real de la TUI de OC-1 STUDIO" loading="lazy">
+          <img src="assets/captura-tui.svg" alt="Captura real de la TUI de OC-1" loading="lazy">
         </div>
       </div>
     </div>
@@ -211,7 +210,7 @@
 
     <div class="pane">
       <div class="pane-head"><span class="label">puente · protocolo udp</span></div>
-      <pre class="bridge"><span class="b-accent">OC-1 STUDIO</span> ──udp:7647──▶ <span class="b-strong">Max for Live</span> ──▶ midiout ──▶ Ableton
+      <pre class="bridge"><span class="b-accent">OC-1</span> ──udp:7647──▶ <span class="b-strong">Max for Live</span> ──▶ midiout ──▶ Ableton
      ▲                          │ transport
      └────udp:7648 · reloj 1/16 ◀┘ sincronizado con el play de Live</pre>
     </div>
@@ -228,7 +227,7 @@
 <!-- ══════════ Footer · créditos y enlaces ══════════ -->
 <footer class="footer">
   <div class="container">
-    <p class="foot-main"><strong>OC-1 STUDIO</strong> · Estudio musical de código abierto en Python</p>
+    <p class="foot-main"><strong>OC-1</strong> · Estudio musical de código abierto en Python</p>
     <p class="foot-links">
       <a href="https://github.com/Lott-Campuzano/oc1-studio" target="_blank" rel="noopener noreferrer">el estudio ↗</a>
       <a href="https://github.com/Lott-Campuzano/oc1-studio/issues" target="_blank" rel="noopener noreferrer">issues ↗</a>

@@ -1,4 +1,8 @@
-# OC-1 STUDIO
+<p align="center">
+  <img src="docs/icon.svg" alt="OC-1 ASCII Cassette" width="260" />
+</p>
+
+# OC-1
 
 [English](#english) · [Español](#español)
 
@@ -10,16 +14,16 @@ Live site & browser sequencer demo: **<https://lott-campuzano.github.io/oc1-stud
 ## English
 
 **New to the terminal and coming from Ableton, FL Studio, or GarageBand?**
-Start with **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** (Spanish step-by-step guide with zero jargon and DAW ↔ OC-1 STUDIO equivalents).
+Start with **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** (Spanish step-by-step guide with zero jargon and DAW ↔ OC-1 equivalents).
 
 A **terminal-based music studio** inspired by **Teenage Engineering** industrial design: 16-step sequencer, ASCII rotary encoders, **dynamic themes** that track your operating system appearance (light/dark), demos stored as **editable `.py` files**, an **Ableton Live bridge via Max for Live**, and **built-in git integration** to clone, commit, and push your projects to GitHub.
 
 **Why OC-1?** *OC* stands for **OpenCode**, the tool used to build it (code, docs, and publishing produced with AI); the silhouette and functional color accents pay tribute to Teenage Engineering hardware.
 
-![OC-1 STUDIO](docs/captura-tui.svg)
+![OC-1](docs/captura-tui.svg)
 
 ```text
-● OC-1 STUDIO   demo: chip_boy   ·   140 BPM   ·   e minor   ·   ■   ·   white   ·   LIVE 07/16
+● OC-1   demo: chip_boy   ·   140 BPM   ·   e minor   ·   ■   ·   white   ·   LIVE 07/16
  ┌ TRACKS ───────┐ ┌ SECUENCIADOR ─────────────────────────┐ ┌ ENCODERS ─┐
  │ ● kick · kick │ │ PISTA │ 1  2  3  4  5  6 …            │ │ REVERB    │
  │ ● pulse · sq  │ │ ● kick│ kick ~ ~ ~ kick ~ kick …      │ │ ╭───╮ 18% │
@@ -106,7 +110,7 @@ demo = Demo(
 
 ### Ableton Live Bridge (Max for Live)
 
-OC-1 STUDIO acts as the **sequencer + interface**, while Ableton plays whichever instruments are loaded on your track. Communication runs over localhost UDP:
+OC-1 acts as the **sequencer + interface**, while Ableton plays whichever instruments are loaded on your track. Communication runs over localhost UDP:
 
 ```text
 OC-1 → Max : "oc1 note <midi> <vel>"   (drums mapped to GM: kick 36, snare 38, hat 42, clap 39)
@@ -117,7 +121,7 @@ Max → OC-1 : "oc1 clock <0-15>"        (16th-note clock synced to Live's trans
 
 1. In Ableton: create a MIDI track → drop an empty **Max MIDI Effect**.
 2. Open its patcher; in Max: File → Open → `max/oc1-studio-bridge.maxpat`; select all (`⌘A`), copy (`⌘C`), paste into the device patcher, and save (`⌘S`). (You can also load the `.maxpat` directly as the device patcher.)
-3. In OC-1 STUDIO press `v` (LIVE) — or run `oc1studio live <demo.py>` headless.
+3. In OC-1 press `v` (LIVE) — or run `oc1studio live <demo.py>` headless.
 4. Hit **Play** in Ableton: the 16th-note clock arrives over UDP and OC-1 sends each step's notes through the device's `midiout` into your track's synth or drum rack.
 
 Inside the Max patch: `udpreceive 7647 → route oc1 → route note → makenote 150 → pack → midiformat → midiout`, and clock: `transport → round 120 → change → expr (int($f1/120.) % 16) → prepend oc1 clock → udpsend 127.0.0.1 7648`. Ports are configurable in Settings (`o`).
@@ -172,7 +176,7 @@ docs/                          static landing page (GitHub Pages) + GUIA-PRINCIP
 ## Español
 
 **¿Nuevo con la terminal y vienes de Ableton/FL/GarageBand?**
-Empieza por **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** — instalación y uso paso a paso, sin jerga, con equivalencias DAW ↔ OC-1 STUDIO.
+Empieza por **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** — instalación y uso paso a paso, sin jerga, con equivalencias DAW ↔ OC-1.
 
 Sitio web y demo interactivo del secuenciador: **<https://lott-campuzano.github.io/oc1-studio/>**
 
@@ -259,7 +263,7 @@ demo = Demo(
 
 ### Puente a Ableton Live (Max for Live)
 
-OC-1 STUDIO actúa como **secuenciador + interfaz**, y Ableton suena los instrumentos que pongas en la pista. Comunicación por UDP (localhost):
+OC-1 actúa como **secuenciador + interfaz**, y Ableton suena los instrumentos que pongas en la pista. Comunicación por UDP (localhost):
 
 ```text
 OC-1 → Max : "oc1 note <midi> <vel>"   (percusión mapeada a GM: kick 36, snare 38, hat 42, clap 39)
@@ -270,7 +274,7 @@ Max → OC-1 : "oc1 clock <0-15>"        (reloj de 16avos sincronizado con el tr
 
 1. En Ableton: pista MIDI → añade un **Max MIDI Effect** vacío.
 2. Abre su patcher; en Max: File → Open → `max/oc1-studio-bridge.maxpat`; selecciona todo (`⌘A`), copia (`⌘C`), pégalo en el patcher del dispositivo y guarda el dispositivo (`⌘S`). (También puedes cargar el `.maxpat` como patcher del dispositivo directamente.)
-3. En OC-1 STUDIO pulsa `v` (LIVE) — o ejecuta `oc1studio live <demo.py>` para usarlo sin interfaz.
+3. En OC-1 pulsa `v` (LIVE) — o ejecuta `oc1studio live <demo.py>` para usarlo sin interfaz.
 4. Dale **play** en Ableton: el reloj de 16avos llega por UDP y OC-1 envía las notas de cada paso → suenan por el `midiout` del dispositivo, con el instrumento que tengas cargado en esa pista (sintetizador, drum rack…).
 
 Qué hace el dispositivo Max: `udpreceive 7647 → route oc1 → route note → makenote 150 → pack → midiformat → midiout`, y el reloj: `transport → round 120 → change → expr (int($f1/120.) % 16) → prepend oc1 clock → udpsend 127.0.0.1 7648`. Los puertos se cambian en Ajustes (`o`).
