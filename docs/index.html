@@ -1,0 +1,487 @@
+<!doctype html>
+<!--
+  OC-1 · landing page
+  HTML estático (sin build, sin frameworks).
+  Estética: Teenage Engineering + Arturia + GitHub.
+  Motor DSP en vivo vía Web Audio API en script.js.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OC-1 · estudio musical en la terminal</title>
+  <meta name="description" content="Estudio musical en la terminal con Python y Textual: secuenciador de 16 pasos, encoders DSP, síntesis chiptune 8-bit, Strudel, puente UDP con Ableton Live y demos .py versionadas con git.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2ee" id="meta-theme-light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" id="meta-theme-dark" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="OC-1 · estudio musical en la terminal">
+  <meta property="og:description" content="Secuenciador de 16 pasos, encoders, chiptune 8-bit, Strudel y puente UDP con Ableton Live en Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lott-campuzano.github.io/oc1-studio/">
+  <link rel="canonical" href="https://lott-campuzano.github.io/oc1-studio/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('oc1:landing:theme:v1');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          var color = t === 'dark' ? '#0d1117' : '#f2f2ee';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute('content', color);
+            m.removeAttribute('media');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#top">Saltar al contenido</a>
+
+<!-- ══════════ Topbar ══════════ -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top">
+      <img src="icon.svg" alt="" width="40" height="24" class="brand-icon">
+      <span class="brand-name">OC-1</span>
+    </a>
+
+    <nav class="nav" aria-label="Secciones">
+      <a href="#caracteristicas" data-section="caracteristicas">Características</a>
+      <a href="#demo" data-section="demo">Hardware Demo</a>
+      <a href="#instalar" data-section="instalar">Instalar</a>
+      <a href="#ableton" data-section="ableton">Ableton UDP</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="theme-toggle" class="hw-toggle" type="button" aria-label="Cambiar tema claro u oscuro" aria-pressed="false" title="Alternar tema claro / oscuro">
+        <svg class="icon-sun" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 1.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-1.06 1.06a.75.75 0 1 1-1.061-1.06l1.06-1.06a.75.75 0 0 1 1.061 0ZM4.464 11.536a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 0 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0Zm9.193 2.121a.75.75 0 0 1-1.06 0l-1.061-1.06a.75.75 0 1 1 1.06-1.061l1.061 1.06a.75.75 0 0 1 0 1.061ZM4.464 4.464a.75.75 0 0 1-1.06 0L2.343 3.404a.75.75 0 0 1 1.061-1.061l1.06 1.06a.75.75 0 0 1 0 1.061Z"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="currentColor" d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Z"/>
+        </svg>
+        <span class="theme-label">AUTO</span>
+      </button>
+      <a class="btn small ghost gh-btn" href="https://github.com/Lott-Campuzano/oc1-studio" target="_blank" rel="noopener noreferrer" aria-label="Repositorio en GitHub">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+        </svg>
+        <span class="gh-label">GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ══════════ Hero ══════════ -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="repo-meta" aria-label="Información del repositorio">
+          <span class="repo-slug">Lott-Campuzano/<strong>oc1-studio</strong></span>
+          <div class="badges">
+            <span class="badge"><span class="badge-k">py</span><span class="badge-v badge-blue">3.10+</span></span>
+            <span class="badge"><span class="badge-k">lic</span><span class="badge-v badge-green">MIT</span></span>
+            <span class="badge"><span class="badge-k">out</span><span class="badge-v badge-orange">Strudel + M4L</span></span>
+          </div>
+        </div>
+
+        <h1>La terminal es tu <em>instrumento</em></h1>
+        <p class="lead">
+          Secuenciador de 16 pasos, encoders rotativos, síntesis chiptune 8-bit y
+          puente UDP hacia Ableton Live vía Max for Live. Cada demo es un archivo
+          <code>.py</code> legible y versionado con <code>git</code>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#demo">▶ Probar demo</a>
+          <a class="btn ghost" href="#instalar">$ Instalar</a>
+          <a class="btn ghost" href="https://github.com/Lott-Campuzano/oc1-studio" target="_blank" rel="noopener noreferrer">Código ↗</a>
+        </div>
+
+        <div class="color-keys" aria-label="Modos y canales de color OC-1">
+          <span class="key"><i class="led led-orange"></i>kick · syn</span>
+          <span class="key"><i class="led led-blue"></i>pulse · drum</span>
+          <span class="key"><i class="led led-green"></i>hat · tape</span>
+          <span class="key"><i class="led led-silver"></i>seq · 16</span>
+        </div>
+      </div>
+
+      <aside class="spec-card" aria-label="Ficha técnica OC-1">
+        <div class="spec-head">
+          <span class="spec-title">OC-1 // SPEC</span>
+          <span class="spec-ver">v0.1.0</span>
+        </div>
+        <div class="spec-art">
+          <img src="icon.svg" alt="Cassette ASCII de OC-1" width="360" height="212">
+        </div>
+        <dl class="spec-table">
+          <div><dt>interfaz</dt><dd>Textual TUI</dd></div>
+          <div><dt>motores</dt><dd>clean · chip 8-bit</dd></div>
+          <div><dt>exportación</dt><dd>strudel.cc / REPL</dd></div>
+          <div><dt>puente live</dt><dd>UDP 7647 / 7648</dd></div>
+          <div><dt>proyecto</dt><dd>demos/*.py + git</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══════════ 01 · Características ══════════ -->
+  <section id="caracteristicas" class="section container">
+    <header class="section-head">
+      <span class="num">01</span>
+      <div>
+        <h2>Arquitectura y módulos</h2>
+        <p class="lead">Una sola dependencia (<code>textual</code>), archivos Python legibles y control directo desde teclado.</p>
+      </div>
+    </header>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ══════════ 02 · Hardware Demo (Arturia Deck) ══════════ -->
+  <section id="demo" class="section container">
+    <header class="section-head">
+      <span class="num">02</span>
+      <div>
+        <h2>Demo · módulo de hardware</h2>
+        <p class="lead">Secuenciador de 16 pasos con bus DSP real en Web Audio API: distorsión, delay sincronizado al tempo, reverb por convolución y ganancia master.</p>
+      </div>
+    </header>
+
+    <!-- Chasis Arturia anodizado oscuro con tornillos -->
+    <div class="hw-deck" role="region" aria-label="Secuenciador y encoders DSP OC-1">
+      <span class="screw screw-tl" aria-hidden="true"></span>
+      <span class="screw screw-tr" aria-hidden="true"></span>
+      <span class="screw screw-bl" aria-hidden="true"></span>
+      <span class="screw screw-br" aria-hidden="true"></span>
+
+      <div class="deck-top">
+        <div class="deck-brand">
+          <span class="deck-model">OC-1</span>
+          <span class="deck-sub">FIELD SEQUENCER · DSP UNIT</span>
+        </div>
+        <div class="deck-status">
+          <span class="status-led" id="deck-led" aria-hidden="true"></span>
+          <span class="status-text" id="deck-status-text">STANDBY</span>
+        </div>
+      </div>
+
+      <!-- Pantalla OLED + Transporte -->
+      <div class="deck-display-row">
+        <div class="oled-bezel">
+          <canvas id="oled-scope" width="640" height="148" aria-label="Osciloscopio y medidor VU en tiempo real"></canvas>
+        </div>
+
+        <div class="deck-transport">
+          <div class="transport-row">
+            <button id="seq-play" class="hw-btn hw-play" type="button" aria-pressed="false">▶ Play</button>
+            <label class="hw-bpm" for="seq-bpm">
+              <span>BPM</span>
+              <input id="seq-bpm" type="number" min="60" max="220" value="140">
+            </label>
+            <div class="hw-readout">
+              <span class="hw-readout-k">STEP</span>
+              <span class="hw-readout-v" id="seq-step">--/16</span>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">BANK</span>
+            <div class="preset-btns" id="seq-presets"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matriz táctil 16 pasos × 3 pistas -->
+      <div class="deck-matrix">
+        <div class="matrix-ruler" aria-hidden="true">
+          <span class="ruler-pad"></span>
+          <div class="ruler-steps" id="seq-ruler"></div>
+        </div>
+        <div class="seq-grid" id="seq-grid"></div>
+      </div>
+
+      <!-- 4 Encoders rotativos reales -->
+      <div id="encoders" class="deck-encoders">
+        <div class="encoders-head">
+          <div class="encoders-title-row">
+            <h3>DSP FX BUS</h3>
+            <span class="bus-route">DRIVE → DRY + DELAY(dotted 1/8) + REVERB(IR 1.8s) → VOL</span>
+          </div>
+          <p class="hint">Arrastra verticalmente, rueda o ←/→ · Shift fino · doble clic reset · los 4 encoders procesan audio real en vivo</p>
+        </div>
+
+        <div class="knobs">
+          <div class="knob-unit" data-knob="reverb" data-color="reverb" data-default="18">
+            <div class="knob-wrap">
+              <svg class="knob-arc" viewBox="0 0 96 96" aria-hidden="true">
+                <g class="arc-ticks"></g>
+                <circle class="arc-track" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+                <circle class="arc-fill" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+              </svg>
+              <div class="knob" tabindex="0" role="slider" aria-label="Reverb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18">
+                <span class="knob-cap"><span class="knob-tick"></span></span>
+              </div>
+            </div>
+            <label>REVERB</label>
+            <output>18%</output>
+          </div>
+
+          <div class="knob-unit" data-knob="delay" data-color="delay" data-default="22">
+            <div class="knob-wrap">
+              <svg class="knob-arc" viewBox="0 0 96 96" aria-hidden="true">
+                <g class="arc-ticks"></g>
+                <circle class="arc-track" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+                <circle class="arc-fill" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+              </svg>
+              <div class="knob" tabindex="0" role="slider" aria-label="Delay" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22">
+                <span class="knob-cap"><span class="knob-tick"></span></span>
+              </div>
+            </div>
+            <label>DELAY</label>
+            <output>22%</output>
+          </div>
+
+          <div class="knob-unit" data-knob="drive" data-color="drive" data-default="15">
+            <div class="knob-wrap">
+              <svg class="knob-arc" viewBox="0 0 96 96" aria-hidden="true">
+                <g class="arc-ticks"></g>
+                <circle class="arc-track" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+                <circle class="arc-fill" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+              </svg>
+              <div class="knob" tabindex="0" role="slider" aria-label="Drive" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15">
+                <span class="knob-cap"><span class="knob-tick"></span></span>
+              </div>
+            </div>
+            <label>DRIVE</label>
+            <output>15%</output>
+          </div>
+
+          <div class="knob-unit" data-knob="vol" data-color="vol" data-default="90">
+            <div class="knob-wrap">
+              <svg class="knob-arc" viewBox="0 0 96 96" aria-hidden="true">
+                <g class="arc-ticks"></g>
+                <circle class="arc-track" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+                <circle class="arc-fill" cx="48" cy="48" r="40" transform="rotate(135 48 48)"/>
+              </svg>
+              <div class="knob" tabindex="0" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
+                <span class="knob-cap"><span class="knob-tick"></span></span>
+              </div>
+            </div>
+            <label>VOL</label>
+            <output>90%</output>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Captura real de la TUI como panel estilo GitHub -->
+    <figure class="pane tui-figure">
+      <div class="pane-head">
+        <span class="label">docs/assets/captura-tui.svg</span>
+        <span class="pane-meta">captura real · Textual TUI</span>
+        <a class="icon-btn" href="https://github.com/Lott-Campuzano/oc1-studio/blob/main/docs/captura-tui.svg" target="_blank" rel="noopener noreferrer" title="Ver archivo en GitHub">↗</a>
+      </div>
+      <div class="screen-stage">
+        <img src="assets/captura-tui.svg" alt="Captura real de la interfaz de terminal de OC-1" loading="lazy">
+      </div>
+    </figure>
+  </section>
+
+  <!-- ══════════ 03 · Instalar ══════════ -->
+  <section id="instalar" class="section container">
+    <header class="section-head">
+      <span class="num">03</span>
+      <div>
+        <h2>Instalar</h2>
+        <p class="lead">Requisito único: <b>Python 3.10+</b>. Sin contenedores ni cuentas externas.</p>
+      </div>
+    </header>
+
+    <div class="pane term-pane">
+      <div class="pane-head term-head">
+        <div class="term-tabs" role="tablist" aria-label="Plataforma o modo de uso">
+          <button class="term-tab active" role="tab" type="button" id="tab-unix" aria-selected="true" aria-controls="panel-unix">macOS / Linux</button>
+          <button class="term-tab" role="tab" type="button" id="tab-win" aria-selected="false" aria-controls="panel-win" tabindex="-1">Windows (PS)</button>
+          <button class="term-tab" role="tab" type="button" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">CLI</button>
+        </div>
+        <button class="btn small ghost" type="button" id="copy-all-btn">Copiar bloque</button>
+      </div>
+
+      <div class="term-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+        <div class="term-lines">
+          <div class="term-line">
+            <code><i>$</i> git clone https://github.com/Lott-Campuzano/oc1-studio.git</code>
+            <button class="icon-btn" type="button" data-copy="git clone https://github.com/Lott-Campuzano/oc1-studio.git" title="Copiar" aria-label="Copiar git clone">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> cd oc1-studio</code>
+            <button class="icon-btn" type="button" data-copy="cd oc1-studio" title="Copiar" aria-label="Copiar cd oc1-studio">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e .</code>
+            <button class="icon-btn" type="button" data-copy="python3 -m venv .venv && .venv/bin/pip install -e ." title="Copiar" aria-label="Copiar instalación venv">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> .venv/bin/oc1studio</code>
+            <button class="icon-btn" type="button" data-copy=".venv/bin/oc1studio" title="Copiar" aria-label="Copiar ejecución">⧉</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="term-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+        <div class="term-lines">
+          <div class="term-line">
+            <code><i>&gt;</i> git clone https://github.com/Lott-Campuzano/oc1-studio.git</code>
+            <button class="icon-btn" type="button" data-copy="git clone https://github.com/Lott-Campuzano/oc1-studio.git" title="Copiar" aria-label="Copiar git clone">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>&gt;</i> cd oc1-studio</code>
+            <button class="icon-btn" type="button" data-copy="cd oc1-studio" title="Copiar" aria-label="Copiar cd oc1-studio">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>&gt;</i> py -m venv .venv; .venv\Scripts\pip install -e .</code>
+            <button class="icon-btn" type="button" data-copy="py -m venv .venv; .venv\Scripts\pip install -e ." title="Copiar" aria-label="Copiar instalación PowerShell">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>&gt;</i> .venv\Scripts\oc1studio</code>
+            <button class="icon-btn" type="button" data-copy=".venv\Scripts\oc1studio" title="Copiar" aria-label="Copiar ejecución Windows">⧉</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="term-panel" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden>
+        <div class="term-lines">
+          <div class="term-line">
+            <code><i>$</i> oc1studio play demos/demo_chip_boy.py</code>
+            <button class="icon-btn" type="button" data-copy="oc1studio play demos/demo_chip_boy.py" title="Copiar" aria-label="Copiar comando play">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> oc1studio strudel demos/demo_acid_808.py</code>
+            <button class="icon-btn" type="button" data-copy="oc1studio strudel demos/demo_acid_808.py" title="Copiar" aria-label="Copiar comando strudel">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> oc1studio new "mi-beat" --chip</code>
+            <button class="icon-btn" type="button" data-copy='oc1studio new "mi-beat" --chip' title="Copiar" aria-label="Copiar comando new">⧉</button>
+          </div>
+          <div class="term-line">
+            <code><i>$</i> oc1studio live demos/demo_acid_808.py</code>
+            <button class="icon-btn" type="button" data-copy="oc1studio live demos/demo_acid_808.py" title="Copiar" aria-label="Copiar comando live">⧉</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keymap" aria-label="Atajos de teclado en la TUI">
+      <span><kbd>ESPACIO</kbd> play/stop</span>
+      <span><kbd>T</kbd> presets</span>
+      <span><kbd>C</kbd> color</span>
+      <span><kbd>V</kbd> live UDP</span>
+      <span><kbd>E</kbd> strudel.cc</span>
+      <span><kbd>G</kbd> git</span>
+      <span><kbd>O</kbd> ajustes</span>
+      <span><kbd>Q</kbd> salir</span>
+    </div>
+
+    <p class="hint center">
+      ¿Primera vez usando la terminal? Revisa la
+      <a href="https://github.com/Lott-Campuzano/oc1-studio/blob/main/docs/GUIA-PRINCIPIANTES.md" target="_blank" rel="noopener noreferrer">guía para principiantes</a>.
+    </p>
+  </section>
+
+  <!-- ══════════ 04 · Ableton UDP Bridge ══════════ -->
+  <section id="ableton" class="section container">
+    <header class="section-head">
+      <span class="num">04</span>
+      <div>
+        <h2>Ableton Live + Max for Live</h2>
+        <p class="lead">OC-1 secuencia en tu terminal; Ableton dispara tus instrumentos. Tráfico UDP local en loopback sin servidores externos.</p>
+      </div>
+    </header>
+
+    <div class="pane arch-pane">
+      <div class="pane-head">
+        <span class="label">arquitectura · loopback udp</span>
+        <span class="pane-meta">127.0.0.1</span>
+      </div>
+
+      <div class="arch-flow" aria-label="Diagrama de flujo UDP entre OC-1, Max for Live y Ableton Live">
+        <div class="arch-node arch-node-oc1">
+          <div class="arch-node-tag">PYTHON / TEXTUAL</div>
+          <strong>OC-1 Studio</strong>
+          <span class="arch-node-sub">secuenciador 1/16</span>
+        </div>
+
+        <div class="arch-channels">
+          <div class="arch-chan arch-out">
+            <span class="chan-badge">UDP :7647</span>
+            <span class="chan-msg"><code>oc1 note &lt;midi&gt; &lt;vel&gt;</code></span>
+            <span class="chan-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="arch-chan arch-in">
+            <span class="chan-arrow-rev" aria-hidden="true"></span>
+            <span class="chan-msg"><code>oc1 clock &lt;0-15&gt;</code></span>
+            <span class="chan-badge chan-badge-green">UDP :7648</span>
+          </div>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-tag">MAX FOR LIVE</div>
+          <strong>Bridge Patch</strong>
+          <span class="arch-node-sub">oc1-studio-bridge.maxpat</span>
+        </div>
+
+        <div class="arch-arrow-midi" aria-hidden="true">
+          <span class="chan-badge chan-badge-neutral">MIDI</span>
+          <span class="chan-arrow"></span>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-tag">DAW</div>
+          <strong>Ableton Live</strong>
+          <span class="arch-node-sub">transport + instrumentos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-steps">
+      <div><b>01</b>Crea una pista MIDI en Ableton e inserta un Max MIDI Effect.</div>
+      <div><b>02</b>Pega <code>max/oc1-studio-bridge.maxpat</code> dentro del patcher.</div>
+      <div><b>03</b>Pulsa <kbd>V</kbd> en OC-1 para activar el puente (indicador <code>LIVE</code>).</div>
+      <div><b>04</b>Dale Play en Live: el reloj 1/16 sincroniza OC-1 con tus pistas.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ Footer ══════════ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>OC-1</strong>
+      <span>Estudio musical open source · Python 3.10+ · MIT</span>
+    </div>
+    <nav class="foot-links" aria-label="Enlaces del proyecto">
+      <a href="ayuda.html">Ayuda</a>
+      <a href="DOCUMENTACION.md">Documentación</a>
+      <a href="https://github.com/Lott-Campuzano/oc1-studio" target="_blank" rel="noopener noreferrer">Repositorio ↗</a>
+      <a href="https://github.com/Lott-Campuzano/oc1-studio/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+      <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
+      <a href="GUIA-PRINCIPIANTES.md">Guía</a>
+    </nav>
+    <p class="foot-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+  </div>
+</footer>
+
+<div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

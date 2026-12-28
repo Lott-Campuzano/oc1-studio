@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda y solución de problemas · OC-1</title>
+  <meta name="description" content="Centro de ayuda y solución de problemas de OC-1: instalación Python/Textual, demo Web Audio, puente UDP con Ableton Live y contacto oficial.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2ee" id="meta-theme-light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" id="meta-theme-dark" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('oc1:landing:theme:v1');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="icon.svg" alt="" width="40" height="24" class="brand-icon">
+      <span class="brand-name">OC-1</span>
+    </a>
+
+    <nav class="nav" aria-label="Secciones">
+      <a href="index.html#caracteristicas">Características</a>
+      <a href="index.html#demo">Hardware Demo</a>
+      <a href="index.html#instalar">Instalar</a>
+      <a href="index.html#ableton">Ableton UDP</a>
+      <a href="ayuda.html" aria-current="page">Ayuda</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="container help-page">
+  <section class="help-hero">
+    <p class="eyebrow">autoservicio · python 3.10+ · textual</p>
+    <h1>Ayuda y solución de problemas</h1>
+    <p class="help-lead">Guía práctica para instalar OC-1, arreglar audio local o Web Audio, depurar el puente UDP de Ableton Live y contactar solo por los canales oficiales.</p>
+    <div class="help-pills">
+      <a href="#primeros-pasos">Primeros pasos</a>
+      <a href="#problemas">Problemas y soluciones</a>
+      <a href="#autodiagnostico">Autodiagnóstico</a>
+      <a href="#contacto">Contacto oficial</a>
+      <a href="DOCUMENTACION.md">Manual completo (.md)</a>
+      <a href="GUIA-PRINCIPIANTES.md">Guía principiantes</a>
+    </div>
+  </section>
+
+  <section class="help-section" id="primeros-pasos">
+    <h2>Primeros pasos (Getting Started)</h2>
+    <pre class="help-code"><code>git clone https://github.com/Lott-Campuzano/oc1-studio.git
+cd oc1-studio
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+oc1studio</code></pre>
+  </section>
+
+  <section class="help-section" id="problemas">
+    <h2>Problemas comunes y soluciones</h2>
+    <div class="help-toolbar">
+      <label class="sr-only" for="help-filter">Filtrar problemas de OC-1</label>
+      <input id="help-filter" class="help-search" type="search" placeholder="Filtrar: audio, knobs, venv, terminal, UDP, Ableton, config.json…" autocomplete="off">
+      <button id="help-clear" class="help-btn" type="button">Limpiar</button>
+      <p id="help-count" class="help-count" aria-live="polite">8 soluciones disponibles</p>
+    </div>
+
+    <div class="help-list">
+      <details class="help-item" data-help-item open>
+        <summary>Los knobs de la demo web no suenan</summary>
+        <div class="help-item__body">
+          <p>Los navegadores bloquean <code>AudioContext</code> hasta que pulsas un control de reproducción.</p>
+          <ol>
+            <li>Pulsa primero <strong>Play</strong> para activar el motor Web Audio.</li>
+            <li>Comprueba que la pestaña no esté silenciada y sube el volumen.</li>
+            <li>En móvil, desactiva el interruptor físico de silencio.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary><code>oc1studio: command not found</code> tras instalar</summary>
+        <div class="help-item__body">
+          <ol>
+            <li>Activa el entorno virtual: <code>source .venv/bin/activate</code> (o <code>.venv\Scripts\Activate.ps1</code> en Windows).</li>
+            <li>Alternativa directa: <code>python3 -m oc1studio</code>.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary>La TUI se recorta o se ve desalineada</summary>
+        <div class="help-item__body">
+          <p>Usa una ventana mínima de 100×30 caracteres y una terminal con soporte Unicode y truecolor (Windows Terminal, Kitty, Alacritty, WezTerm o iTerm2).</p>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary>Sin audio al reproducir demos <code>.py</code> en local</summary>
+        <div class="help-item__body">
+          <p><code>synth.py</code> genera WAV y lo envía al reproductor del sistema. En Linux instala <code>ffmpeg</code> (<code>ffplay</code>) o <code>alsa-utils</code> (<code>aplay</code>) / <code>pulseaudio-utils</code> (<code>paplay</code>). En macOS <code>afplay</code> ya viene incluido.</p>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary>El puente UDP con Ableton Live no dispara notas</summary>
+        <div class="help-item__body">
+          <ol>
+            <li>Carga <code>max/oc1-studio-bridge.maxpat</code> en una pista MIDI con monitorización en <code>In</code> o <code>Auto</code>.</li>
+            <li>Asegura que el puerto de <code>~/.oc1studio/config.json</code> coincida con el patch de Max.</li>
+            <li>Permite tráfico UDP local en <code>127.0.0.1</code> en tu firewall.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary>Error al abrir un archivo demo <code>.py</code> editado a mano</summary>
+        <div class="help-item__body">
+          <p>Comprueba la sintaxis con <code>python3 -m py_compile demos/&lt;archivo&gt;.py</code> y corrige la línea indicada.</p>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary>Los comandos <code>git</code> internos fallan</summary>
+        <div class="help-item__body">
+          <p>Ejecuta <code>git status</code> y <code>git remote -v</code> en la terminal. Verifica que tengas <code>user.name</code> y <code>user.email</code> configurados.</p>
+        </div>
+      </details>
+
+      <details class="help-item" data-help-item>
+        <summary><code>~/.oc1studio/config.json</code> quedó corrupto</summary>
+        <div class="help-item__body">
+          <p>Respalda el archivo, bórralo y vuelve a abrir <code>oc1studio</code> para regenerar valores por defecto limpios.</p>
+        </div>
+      </details>
+    </div>
+    <p id="help-empty" class="help-empty" hidden>No hay coincidencias con ese filtro. Prueba otro término o abre un Issue en GitHub.</p>
+  </section>
+
+  <section class="help-section" id="autodiagnostico">
+    <h2>Checklist de autodiagnóstico</h2>
+    <ol class="help-checklist">
+      <li>Confirma Python 3.10+ dentro de <code>.venv</code> activado.</li>
+      <li>Comprueba <code>textual &gt;= 1.0</code> instalado.</li>
+      <li>Ejecuta <code>python3 -m compileall oc1studio</code> sin errores.</li>
+      <li>Asegura tamaño mínimo de terminal (100×30) y color real.</li>
+      <li>Valida tu demo con <code>python3 -m py_compile</code>.</li>
+    </ol>
+  </section>
+
+  <section class="help-section" id="contacto">
+    <h2>Contacto oficial</h2>
+    <p class="help-muted">Los únicos medios de contacto oficiales de OC-1 son GitHub Issues y correo electrónico.</p>
+    <div class="help-contact-grid">
+      <article class="help-contact-card">
+        <h3>Abrir un Issue en GitHub</h3>
+        <p>Para errores reproducibles, fallos del puente UDP o sugerencias. Adjunta sistema operativo, terminal y traceback.</p>
+        <a class="help-cta-primary" href="https://github.com/Lott-Campuzano/oc1-studio/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+      </article>
+      <article class="help-contact-card">
+        <h3>Escribir por correo</h3>
+        <p>Para consultas directas o reportes que prefieras enviar en privado.</p>
+        <a class="help-cta-secondary" href="mailto:lott-campuzano@proton.me?subject=%5Boc1-studio%5D%20Ayuda">lott-campuzano@proton.me</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>OC-1</strong>
+      <span>Estudio musical open source · Python 3.10+ · MIT</span>
+    </div>
+    <nav class="foot-links" aria-label="Enlaces del proyecto">
+      <a href="index.html">Inicio</a>
+      <a href="ayuda.html" aria-current="page">Ayuda</a>
+      <a href="DOCUMENTACION.md">Documentación</a>
+      <a href="https://github.com/Lott-Campuzano/oc1-studio/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+      <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
+    </nav>
+    <p class="foot-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+  </div>
+</footer>
+<div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
