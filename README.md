@@ -1,31 +1,28 @@
-<p align="center">
-  <img src="docs/icon.svg" alt="OC-1 ASCII Cassette" width="260" />
-</p>
+<div align="center">
 
-# OC-1
+# OC-1 STUDIO
 
-[English](#english) · [Español](#español)
+**A music studio that lives in your terminal, because DAWs clearly weren't distracting enough.**  
+16-step sequencer, ASCII knobs, 8-bit chiptune, Strudel export, Ableton Max for Live bridge, and `.py` songs you can actually `git push`.
 
-Live site & browser sequencer demo: **<https://lott-campuzano.github.io/oc1-studio/>**
+[![Website](https://img.shields.io/badge/Website-oc1--studio.vercel.app-ff5300?style=flat-square&logo=vercel&logoColor=white)](https://oc1-studio.vercel.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Textual](https://img.shields.io/badge/TUI-Textual-18181B?style=flat-square)](https://textual.textualize.io/)
+[![Ableton M4L](https://img.shields.io/badge/Ableton-Max%20for%20Live-00A8FF?style=flat-square)](#ableton-live-bridge-max-for-live)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+**English** · [Español](docs/README.es.md) · [Beginner's Guide (ES)](docs/GUIA-PRINCIPIANTES.md)
+
+</div>
 
 ---
 
-<a id="english"></a>
-## English
-
-**New to the terminal and coming from Ableton, FL Studio, or GarageBand?**
-Start with **[docs/GUIA-PRINCIPIANTES.md](docs/GUIA-PRINCIPIANTES.md)** (Spanish step-by-step guide with zero jargon and DAW ↔ OC-1 equivalents).
-
-A **terminal-based music studio** inspired by **Teenage Engineering** industrial design: 16-step sequencer, ASCII rotary encoders, **dynamic themes** that track your operating system appearance (light/dark), demos stored as **editable `.py` files**, an **Ableton Live bridge via Max for Live**, and **built-in git integration** to clone, commit, and push your projects to GitHub.
-
-**Why OC-1?** *OC* stands for **OpenCode**, the tool used to build it (code, docs, and publishing produced with AI); the silhouette and functional color accents pay tribute to Teenage Engineering hardware.
-
-![OC-1](docs/captura-tui.svg)
+![OC-1 STUDIO TUI](docs/captura-tui.svg)
 
 ```text
-● OC-1   demo: chip_boy   ·   140 BPM   ·   e minor   ·   ■   ·   white   ·   LIVE 07/16
- ┌ TRACKS ───────┐ ┌ SECUENCIADOR ─────────────────────────┐ ┌ ENCODERS ─┐
- │ ● kick · kick │ │ PISTA │ 1  2  3  4  5  6 …            │ │ REVERB    │
+● OC-1 STUDIO   demo: chip_boy   ·   140 BPM   ·   e minor   ·   ■   ·   white   ·   LIVE 07/16
+ ┌ TRACKS ───────┐ ┌ SEQUENCER ────────────────────────────┐ ┌ ENCODERS ─┐
+ │ ● kick · kick │ │ TRACK │ 1  2  3  4  5  6 …            │ │ REVERB    │
  │ ● pulse · sq  │ │ ● kick│ kick ~ ~ ~ kick ~ kick …      │ │ ╭───╮ 18% │
  │ ● arp · pluck │ │ ● arp │ e4 b4 e5 ~ d5 b4 g4 …         │ │ DELAY     │
  └───────────────┘ └───────────────────────────────────────┘ └───────────┘
@@ -198,7 +195,7 @@ Estudio de música **en la terminal** con estética inspirada en **Teenage Engin
 git clone https://github.com/Lott-Campuzano/oc1-studio.git
 cd oc1-studio
 python3 -m venv .venv
-.venv/bin/pip install -e .          # única dependencia: textual
+.venv/bin/pip install -e .          # only dependency: textual
 ```
 
 Requisitos: Python ≥ 3.10, git (opcional), reproductor del sistema (`afplay` en macOS, `aplay/paplay` en Linux, PowerShell en Windows) y, para el modo LIVE, Ableton Live con Max for Live.
@@ -251,7 +248,7 @@ demo = Demo(
     title="chip_boy",
     bpm=140,
     key="e", scale="minor",
-    style="chip",                      # 'clean' | 'chip' (computadora vieja)
+    style="chip",                      # 'clean' | 'chip' (old-computer 8-bit)
     tracks=[
         Track(name="pulse", sound="square",
               pattern="e2 ~ e2 e3 ~ e2 ~ d2 ~ e2 ~ g2 ~ e2 ~ b2 ~", gain=0.6),
@@ -290,12 +287,10 @@ Qué hace el dispositivo Max: `udpreceive 7647 → route oc1 → route note → 
 ### Git / GitHub
 
 ```bash
-oc1studio git init                                   # convierte la carpeta en repo
-oc1studio git add-remote origin https://github.com/tu-usuario/oc1-demos.git
-oc1studio git commit -m "demo: chip_boy"             # add -A + commit
-oc1studio git push                                   # almacena en GitHub
-oc1studio git pull                                   # baja cambios
-oc1studio git clone https://github.com/alguien/demos.git
+oc1studio git init
+oc1studio git add-remote origin https://github.com/your-user/oc1-demos.git
+oc1studio git commit -m "demo: chip_boy"
+oc1studio git push
 ```
 
 En la TUI (tecla `g`): **STATUS / COMMIT / PUSH / PULL / REMOTE / CLONE / INIT / LOG**, y en Ajustes el **auto-commit al guardar** versiona cada cambio de tus demos. Autenticación GitHub: HTTPS + token o SSH.
@@ -338,3 +333,7 @@ max/oc1-studio-bridge.maxpat   dispositivo Max for Live listo para pegar
 demos/                         tus demos (.py)
 docs/                          landing estática (GitHub Pages) + GUIA-PRINCIPIANTES.md
 ```
+
+## License
+
+MIT © 2026 [Lott Campuzano](https://github.com/Lott-Campuzano). Built with GLM-5.3-Flash-Free and [OpenCode](https://opencode.ai) — the AI wrote the plumbing, you write the music.
